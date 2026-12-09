@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Huayuan Hu">
+    <meta name="description" content="Huayuan Hu is an undergraduate at NYU Shanghai working on world models and planning for embodied agents.">
+    <meta property="og:title" content="Huayuan Hu">
+    <meta property="og:description" content="Undergraduate at NYU Shanghai">
+    <title>Huayuan Hu</title>
+    <link rel="icon" href="files/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function showToast(message) {
+            var toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("visible");
+            clearTimeout(toast.timer);
+            toast.timer = setTimeout(function() { toast.classList.remove("visible"); }, 3000);
+        }
+        function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text);
+            }
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            var ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            return ok ? Promise.resolve() : Promise.reject();
+        }
+        function emailMe() {
+            // Split so that scrapers do not pick the address up from the page source
+            var address = ["hh3332", "nyu.edu"].join("@");
+            copyText(address).then(function() {
+                showToast("Email copied: " + address);
+            }).catch(function() {
+                showToast(address);
+            });
+        }
+        document.addEventListener("DOMContentLoaded", function() {
+            var header = document.querySelector(".hero");
+            var nav = document.getElementById("sticky-nav");
+            var observer = new IntersectionObserver(function(entries) {
+                nav.classList.toggle("visible", !entries[0].isIntersecting);
+            }, {threshold: 0});
+            observer.observe(header);
+        });
+    </script>
+</head>
+<body>
+<nav class="sticky-nav noselect" id="sticky-nav">
+    <div class="sticky-nav-content">
+        <a class="sticky-nav-name" href="javascript:void(0);" onclick="window.scrollTo({top:0,behavior:'smooth'})">Huayuan Hu</a>
+        <div class="sticky-nav-links">
+            <a href="#research">Research</a>
+            <a href="#courses">Course projects</a>
+            <a href="files/cv.pdf">CV</a>
+            <a href="javascript:void(0);" onclick="emailMe()">Email</a>
+        </div>
+    </div>
+</nav>
+<header class="hero">
+    <div class="wrap hero-grid">
+        <div class="hero-text">
+            <h1>Huayuan Hu</h1>
+            <p class="lede">World models and planning for embodied agents.</p>
+            <p>
+                I am a final-year undergraduate at <a href="https://shanghai.nyu.edu">NYU Shanghai</a>, studying Computer Science and Honors Mathematics. I work on world models and planning with <a href="https://atcold.github.io">Alfredo Canziani</a> and <a href="https://www.nicklashansen.com">Nicklas Hansen</a> at NYU. I also work on reinforcement learning for language models with <a href="https://shanghai.nyu.edu/academics/faculty/directory/shengjie-wang">Shengjie Wang</a>.
+            </p>
+            <p>
+                I am interested in how to train world models stably on imperfect data, and how to plan with them reliably over long horizons.
+            </p>
+            <div class="hero-links">
+                <a href="javascript:void(0);" onclick="emailMe()">Email</a>
+                <a href="files/cv.pdf">CV</a>
+            </div>
+        </div>
+    </div>
+</header>
+<main class="wrap">
+    <section id="research">
+        <h2>Research</h2>
+        <article class="entry">
+            <a class="entry-figure zoom" href="files/sticky_ts_fig.svg" title="Enlarge"><img src="files/sticky_ts_fig.svg" alt="Overview of Sticky Thompson Sampling: an offline prompt pool, online retention and Thompson-sampled refill, and the RL training loop" loading="lazy"></a>
+            <div class="entry-text">
+                <span class="tag">Under review, 2026</span>
+                <h3>Retain While Learnable: Sticky Thompson Sampling for Prompt Selection in LLM Reinforcement Learning</h3>
+                <p class="meta"><span class="me">Huayuan Hu</span>, Yuhan Lu, Ziyue Xu, Shengjie Wang</p>
+                <p class="summary">Group-relative RL learns from a prompt only while its sampled answers disagree. Sticky Thompson Sampling keeps a prompt in training while it is still learnable and refills freed slots by Thompson sampling. It raises the share of rollouts that give a learning signal from 45% to 80% at no extra cost.</p>
+            </div>
+        </article>
+        <article class="entry">
+            <a class="entry-figure zoom" href="files/truck_fig.svg" title="Enlarge"><img src="files/truck_fig.svg" alt="Planning diagram: the encoder maps the first and goal observations to states, the predictor rolls the state forward under the actions, decoded states get a safety penalty B, and the cost C is a value function: distance between projected states, with the projector trained to match shortest-path distance on a nearest-neighbour graph" loading="lazy"></a>
+            <div class="entry-text">
+                <span class="tag">Research project, 2026</span>
+                <h3>Planning from Pixels for the Truck Backer-Upper with a JEPA World Model</h3>
+                <p class="meta">With Alfredo Canziani, for two chapters of his deep-learning book</p>
+                <p class="summary">A world model that plans a truck reversing a long trailer into a dock from images. The truck covers under 1% of the frame, so the encoder first locates it and then reads its pose from a crop. A nearest-neighbour graph over the embeddings gives a planning cost that still tracks progress far from the dock.</p>
+            </div>
+        </article>
+        <article class="entry">
+            <div class="entry-figure placeholder" aria-hidden="true"><span>Figure to come</span></div>
+            <div class="entry-text">
+                <span class="tag">Ongoing, 2026</span>
+                <h3>Graph-Based Costs for Long-Horizon Planning with World Models</h3>
+                <p class="meta">With Nicklas Hansen</p>
+                <p class="summary">Ongoing work on making latent world models plan reliably over long horizons.</p>
+            </div>
+        </article>
+    </section>
+    <section id="courses">
+        <h2>Course projects</h2>
+        <article class="entry">
+            <div class="entry-figure zoom" title="Enlarge"><video autoplay loop muted playsinline preload="auto" aria-label="t-SNE of validation embeddings from epoch 5 to 29, one colour per parameter setting: the VICReg baseline forms scattered strands, TC-JEPA groups windows with the same physical parameters"><source src="files/tcjepa_tsne.mp4" type="video/mp4"></video></div>
+            <div class="entry-text">
+                <span class="tag">Course project, Spring 2026</span>
+                <h3>Time-Contrastive JEPA for Physical Parameter Estimation</h3>
+                <p class="meta">Deep Learning (graduate), solo project</p>
+                <p class="summary">Added a time-contrastive loss to JEPA pretraining, so that crops of one simulation are pulled together. This cut physical-parameter regression error 2.2&times; against a VICReg baseline.</p>
+                <p class="links"><a href="files/tcjepa_report.pdf">Report (PDF)</a><a href="files/tcjepa_slides.pdf">Slides (PDF)</a></p>
+            </div>
+        </article>
+        <article class="entry">
+            <a class="entry-figure zoom" href="files/vla_fig.svg" title="Enlarge"><img src="files/vla_fig.svg" alt="Diagram: camera images, proprio state and previous actions go to a gate, the skip decision; it either runs the vision encoder and VLM prefill before the action expert, or skips them and reuses the last prefix" loading="lazy"></a>
+            <div class="entry-text">
+                <span class="tag">Course project, Spring 2026</span>
+                <h3>Difficulty-Aware Adaptive Inference for Vision-Language-Action Models</h3>
+                <p class="meta">Embodied Learning &amp; Vision (graduate), team of two</p>
+                <p class="summary">Found that &pi;<sub>0</sub>&rsquo;s vision-language prefill dominates its latency. Skipping it on steps with stable actions gave a 1.5&times; speedup at 1 point lower success.</p>
+                <p class="links"><a href="files/vla_report.pdf">Report (PDF)</a><a href="files/vla_slides.pdf">Slides (PDF)</a></p>
+            </div>
+        </article>
+        <ul class="other">
+            <li><span class="other-title">Learning the 1D Burgers Equation with a Fourier Neural Operator</span><span class="other-meta">Scientific Machine Learning, Fall 2026, team of three</span><span class="other-result">On 96 unseen initial conditions the FNO&rsquo;s mean relative L<sup>2</sup> error is 6.1%, falling to 2.2% with 16,384 training functions.</span><span class="links"><a href="files/sciml_report.pdf">Report (PDF)</a><a href="files/sciml_slides.pdf">Slides (PDF)</a></span></li>
+            <li><span class="other-title">Reinforcement Learning Policy Gradient: Variance Reduction</span><span class="other-meta">Foundations of Machine Learning (graduate), Fall 2025, team of three</span><span class="other-result">Survey of variance reduction and convergence rates for policy gradients, with experiments: a learned baseline cuts CartPole gradient variance 13&times; relative to the total return, and action-dependent baselines keep 2.6% of a state baseline&rsquo;s variance at 128 action dimensions.</span><span class="links"><a href="files/pg_report.pdf">Report (PDF)</a><a href="files/pg_slides.pdf">Slides (PDF)</a><a href="files/pg_experiments.pdf">Experiments (PDF)</a></span></li>
+            <li><span class="other-title">Influence of the Language Model and Retrieval Methods on Graph QA Performance</span><span class="other-meta">Machine Learning with Graphs, Spring 2025</span><span class="other-result">Shortest-path supervision gave the best QA accuracy (Hit@1 82.4 vs 69.3 for cosine retrieval, Llama 3.1 8B); soft path-length labels raised answer recall but not accuracy.</span><span class="links"><a href="files/graphqa_report.pdf">Report (PDF)</a><a href="files/graphqa_poster.pdf">Poster (PDF)</a></span></li>
+            <li><span class="other-title">Introduction to Stochastic Calculus and its Application in Risk-Neutral Pricing</span><span class="other-meta">Honors Theory of Probability, Spring 2025, team of four</span><span class="other-result">Expository report: Brownian motion, It&ocirc; calculus, and the Black&ndash;Scholes&ndash;Merton equation through risk-neutral pricing.</span><span class="links"><a href="files/stochcalc_report.pdf">Report (PDF)</a><a href="files/stochcalc_slides.pdf">Slides (PDF)</a></span></li>
+        </ul>
+    </section>
+    <section id="cv">
+        <h2>CV</h2>
+        <p><span class="me">NYU Shanghai</span>, B.S. in Computer Science and Honors Mathematics, 2023 to 2027 (expected)</p>
+        <p>The full CV is <a href="files/cv.pdf">here</a> (PDF, one page).</p>
+    </section>
+</main>
+<div id="toast" class="toast noselect" role="status" aria-live="polite"></div>
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure"></div>
+<script>
+    (function() {
+        var box = document.getElementById("lightbox");
+        function close() { box.classList.remove("open"); box.innerHTML = ""; }
+        document.querySelectorAll(".zoom").forEach(function(el) {
+            el.addEventListener("click", function(e) {
+                e.preventDefault();
+                var v = el.querySelector("video");
+                var node;
+                if (v) {
+                    node = document.createElement("video");
+                    node.src = v.querySelector("source").src;
+                    node.autoplay = true; node.loop = true; node.muted = true; node.playsInline = true;
+                } else {
+                    node = document.createElement("img");
+                    node.src = el.getAttribute("href");
+                    node.alt = el.querySelector("img").alt;
+                }
+                box.innerHTML = ""; box.appendChild(node); box.classList.add("open");
+            });
+        });
+        box.addEventListener("click", close);
+        document.addEventListener("keydown", function(e) { if (e.key === "Escape") close(); });
+    })();
+</script>
+</body>
+</html>
