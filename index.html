@@ -105,7 +105,7 @@
                 <span class="tag">Research project, 2026</span>
                 <h3>Planning from Pixels for the Truck Backer-Upper with a JEPA World Model</h3>
                 <p class="meta">With Alfredo Canziani, for two chapters of his deep-learning book</p>
-                <p class="summary">A world model that plans a truck reversing a long trailer into a dock from images. The truck covers under 1% of the frame, so the encoder first locates it and then reads its pose from a crop. A nearest-neighbour graph over the embeddings gives a planning cost that still tracks progress far from the dock.</p>
+                <p class="summary">A world model that learns to back a truck with a trailer up to a loading dock from images. The truck covers under 1% of the frame, so the encoder first locates it and then reads its pose from a crop. The key step is a projector trained so that distances in its output match shortest paths on a nearest-neighbour graph of the embeddings; this distance is the planning cost, and it reflects the distance to the dock even far from it.</p>
             </div>
         </article>
         <article class="entry">
