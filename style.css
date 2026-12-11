@@ -54,6 +54,9 @@ h2 {font-family: var(--serif); font-weight: 600; font-size: 28px; margin: 0 0 22
 .lightbox.open {display: flex;}
 .lightbox img, .lightbox video {max-width: min(1400px, 100%); max-height: 100%; width: 100%; height: auto; object-fit: contain; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 12px; box-sizing: border-box;}
 #cv p {color: var(--soft);}
+.credit {margin: 40px 0 32px 0; font-size: 12.5px; color: var(--muted);}
+.credit a {color: var(--muted); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px;}
+.credit a:hover {color: var(--red);}
 main {padding-bottom: 72px;}
 
 /* ---------- sticky nav (appears once the header scrolls away) ---------- */
